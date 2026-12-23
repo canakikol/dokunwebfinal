@@ -98,7 +98,7 @@ export function SectorTabs() {
                 </li>
               ))}
             </ul>
-            <a className="b s" href={LINKS.demo}>
+            <a className="b s" href={LINKS.demo} target="_blank" rel="noopener noreferrer">
               Canlı Demoyu İncele
             </a>
           </div>

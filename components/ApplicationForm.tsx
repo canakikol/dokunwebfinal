@@ -62,7 +62,12 @@ export function ApplicationForm() {
       <div className="ok" ref={success} tabIndex={-1} role="status">
         <h3>Başvurunuz alındı.</h3>
         <p>Teşekkürler {state.name}. Ekibimiz sizi arayacak. Hemen görüşmek isterseniz WhatsApp&apos;tan yazabilirsiniz.</p>
-        <a className="b p" href={whatsappLink(`Merhaba, ben ${state.name}. Siteden ön başvuru yaptım, bilgi almak istiyorum.`)}>
+        <a
+          className="b p"
+          href={whatsappLink(`Merhaba, ben ${state.name}. Siteden ön başvuru yaptım, bilgi almak istiyorum.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Icon name="wa" />
           WhatsApp&apos;tan Yaz
         </a>
@@ -168,7 +173,10 @@ export function ApplicationForm() {
       {state.status === "failed" && (
         <p className="formerr" role="alert">
           {state.message} Bilgileriniz formda duruyor, biraz sonra yeniden deneyin ya da{" "}
-          <a href={whatsappLink("Merhaba, DOKUN için ön başvuru yapmak istiyorum.")}>WhatsApp&apos;tan yazın</a>.
+          <a href={whatsappLink("Merhaba, DOKUN için ön başvuru yapmak istiyorum.")} target="_blank" rel="noopener noreferrer">
+            WhatsApp&apos;tan yazın
+          </a>
+          .
         </p>
       )}
       <p className="legal">

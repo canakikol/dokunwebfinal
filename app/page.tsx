@@ -60,7 +60,7 @@ export default function HomePage() {
                   siz panelden takip edersiniz.
                 </p>
                 <div className="row">
-                  <a className="b p" href={LINKS.demo}>
+                  <a className="b p" href={LINKS.demo} target="_blank" rel="noopener noreferrer">
                     Canlı Demoyu İncele
                   </a>
                   <a className="b s" href="#basvuru">
@@ -80,11 +80,11 @@ export default function HomePage() {
                 <span>Uygulama indirmeden NFC &amp; QR</span>
               </div>
               <div className="stores">
-                <a href={LINKS.appStore}>
+                <a href={LINKS.appStore} target="_blank" rel="noopener noreferrer">
                   <Icon name="apple" />
                   App Store&apos;dan indirin
                 </a>
-                <a href={LINKS.googlePlay}>
+                <a href={LINKS.googlePlay} target="_blank" rel="noopener noreferrer">
                   <Icon name="play" />
                   Google Play&apos;den indirin
                 </a>
@@ -180,7 +180,12 @@ export default function HomePage() {
                   </li>
                 </ul>
                 <div className="row" style={{ marginTop: 32 }}>
-                  <a className="b p" href={whatsappLink("Merhaba, işletmem için özel pleksi tasarımı istiyorum.")}>
+                  <a
+                    className="b p"
+                    href={whatsappLink("Merhaba, işletmem için özel pleksi tasarımı istiyorum.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <Icon name="wa" />
                     Pleksi Tasarımı İsteyin
                   </a>
@@ -218,7 +223,7 @@ export default function HomePage() {
                 <p className="sub">
                   Her masanın kendi karekodu olur. Müşteriniz menüyü telefonunda açar, siparişin hangi masadan geldiğini panelde görürsünüz.
                 </p>
-                <a className="b s" href={LINKS.demo}>
+                <a className="b s" href={LINKS.demo} target="_blank" rel="noopener noreferrer">
                   Canlı Demoyu İncele
                 </a>
               </div>
@@ -421,14 +426,14 @@ export default function HomePage() {
                   Android uygulamasında yanınızda.
                 </p>
                 <div className="row" style={{ marginTop: 26 }}>
-                  <a className="store-btn" href={LINKS.appStore}>
+                  <a className="store-btn" href={LINKS.appStore} target="_blank" rel="noopener noreferrer">
                     <Icon name="apple" />
                     <span>
                       <small>App Store&apos;dan</small>
                       <b>İndirin</b>
                     </span>
                   </a>
-                  <a className="store-btn" href={LINKS.googlePlay}>
+                  <a className="store-btn" href={LINKS.googlePlay} target="_blank" rel="noopener noreferrer">
                     <Icon name="play" />
                     <span>
                       <small>Google Play&apos;den</small>
@@ -437,15 +442,20 @@ export default function HomePage() {
                   </a>
                 </div>
                 <div className="quick-links">
-                  <a className="ql ql-wa" href={whatsappLink("Merhaba, DOKUN hakkında bilgi almak istiyorum.")}>
+                  <a
+                    className="ql ql-wa"
+                    href={whatsappLink("Merhaba, DOKUN hakkında bilgi almak istiyorum.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <Icon name="wa" />
                     <span>WhatsApp</span>
                   </a>
-                  <a className="ql ql-ig" href={LINKS.instagram}>
+                  <a className="ql ql-ig" href={LINKS.instagram} target="_blank" rel="noopener noreferrer">
                     <Icon name="ig" />
                     <span>Instagram</span>
                   </a>
-                  <a className="ql" href={LINKS.privacy}>
+                  <a className="ql" href={LINKS.privacy} target="_blank" rel="noopener noreferrer">
                     <Icon name="shield" />
                     <span>KVKK ve Gizlilik</span>
                   </a>
@@ -492,7 +502,12 @@ export default function HomePage() {
                 size özel bir teklif hazırlayalım.
               </p>
               <div className="row">
-                <a className="b s" href={whatsappLink("Merhaba, DOKUN hakkında bilgi ve teklif almak istiyorum.")}>
+                <a
+                  className="b s"
+                  href={whatsappLink("Merhaba, DOKUN hakkında bilgi ve teklif almak istiyorum.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Icon name="wa" />
                   WhatsApp&apos;tan Teklif Al
                 </a>
@@ -539,21 +554,21 @@ export default function HomePage() {
                 Formu doldurun, sizi arayalım. Beklemek istemezseniz doğrudan yazın.
               </p>
               <div className="con">
-                <a href={whatsappLink("Merhaba, DOKUN hakkında bilgi almak istiyorum.")}>
+                <a href={whatsappLink("Merhaba, DOKUN hakkında bilgi almak istiyorum.")} target="_blank" rel="noopener noreferrer">
                   <Icon name="wa" />
                   <span>
                     <b>{CONTACT.phoneDisplay}</b>
                     <span>WhatsApp</span>
                   </span>
                 </a>
-                <a href={LINKS.instagram}>
+                <a href={LINKS.instagram} target="_blank" rel="noopener noreferrer">
                   <Icon name="ig" />
                   <span>
                     <b>{CONTACT.instagram}</b>
                     <span>Instagram</span>
                   </span>
                 </a>
-                <a href={LINKS.panel}>
+                <a href={LINKS.panel} target="_blank" rel="noopener noreferrer">
                   <Icon name="pc" />
                   <span>
                     <b>dokunapp.com</b>

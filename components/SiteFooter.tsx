@@ -49,7 +49,12 @@ export function SiteFooter() {
               <ul>
                 {items.map(([label, href, icon]) => (
                   <li key={label}>
-                    <a href={href} className={icon ? "f-ic" : undefined}>
+                    <a
+                      href={href}
+                      className={icon ? "f-ic" : undefined}
+                      target={href.startsWith("http") ? "_blank" : undefined}
+                      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    >
                       {icon && <Icon name={icon} />}
                       <span>{label}</span>
                     </a>
@@ -60,7 +65,13 @@ export function SiteFooter() {
           ))}
         </div>
       </footer>
-      <a className="b p wa" href={whatsappLink("Merhaba, DOKUN hakkında bilgi almak istiyorum.")} aria-label="WhatsApp'tan yazın">
+      <a
+        className="b p wa"
+        href={whatsappLink("Merhaba, DOKUN hakkında bilgi almak istiyorum.")}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp'tan yazın"
+      >
         <Icon name="wa" />
         <span>WhatsApp</span>
       </a>

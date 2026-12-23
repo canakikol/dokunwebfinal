@@ -26,15 +26,20 @@ export function SiteHeader() {
         </a>
         <nav aria-label="Ana menü">
           {NAV.map(([label, href]) => (
-            <a key={label} href={href}>
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith("http") ? "_blank" : undefined}
+              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+            >
               {label}
             </a>
           ))}
         </nav>
-        <a className="igl" href={LINKS.instagram} aria-label="Instagram">
+        <a className="igl" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <Icon name="ig" />
         </a>
-        <a className="in" href={LINKS.panel}>
+        <a className="in" href={LINKS.panel} target="_blank" rel="noopener noreferrer">
           Giriş Yap
         </a>
         <a className="b p" href="#basvuru" onClick={close}>
@@ -53,16 +58,23 @@ export function SiteHeader() {
       </div>
       <div id="mobil-menu" className={open ? "drawer open" : "drawer"} onClick={close}>
         {NAV.map(([label, href]) => (
-          <a key={label} href={href}>
+          <a
+            key={label}
+            href={href}
+            target={href.startsWith("http") ? "_blank" : undefined}
+            rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+          >
             {label}
           </a>
         ))}
-        <a href={LINKS.panel}>Giriş Yap</a>
-        <a href={whatsappLink("Merhaba, DOKUN hakkında bilgi almak istiyorum.")}>
+        <a href={LINKS.panel} target="_blank" rel="noopener noreferrer">
+          Giriş Yap
+        </a>
+        <a href={whatsappLink("Merhaba, DOKUN hakkında bilgi almak istiyorum.")} target="_blank" rel="noopener noreferrer">
           <Icon name="wa" />
           WhatsApp
         </a>
-        <a href={LINKS.instagram}>
+        <a href={LINKS.instagram} target="_blank" rel="noopener noreferrer">
           <Icon name="ig" />
           Instagram
         </a>
