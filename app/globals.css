@@ -143,7 +143,9 @@ header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--line);
 }
 header .w {
@@ -178,26 +180,58 @@ header .b {
   white-space: nowrap;
 }
 
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gd);
+  margin-bottom: 14px;
+}
 .hero {
-  padding: clamp(56px, 8vw, 104px) 0 0;
-  text-align: center;
-  background: linear-gradient(#fff 62%, var(--soft) 62%);
+  padding: clamp(36px, 5vw, 64px) 0 0;
+  background: linear-gradient(#fff 68%, var(--soft) 68%);
 }
-.hero .sub {
-  max-width: 620px;
-  margin: 22px auto 30px;
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: end;
+  padding-bottom: clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--line);
 }
-.hero .row {
-  justify-content: center;
+.hero-top h1 {
+  font-size: clamp(36px, 5.2vw, 66px);
+  line-height: 1.03;
+}
+.hero-side .sub {
+  font-size: 17px;
+  margin-bottom: 22px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 16px 0 clamp(24px, 3.5vw, 40px);
+  font-size: 14px;
+  color: var(--sub);
+}
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-weight: 500;
+  color: var(--ink);
 }
 .stores {
-  margin-top: 22px;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--sub);
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 24px;
+  gap: 8px 20px;
 }
 .stores a {
   display: inline-flex;
@@ -212,7 +246,7 @@ header .b {
 }
 .stage {
   position: relative;
-  margin-top: clamp(44px, 6vw, 72px);
+  margin-top: 0;
   padding-bottom: clamp(48px, 7vw, 88px);
 }
 .lap,
@@ -769,6 +803,7 @@ footer li a:hover {
   header .b {
     margin-left: auto;
   }
+  .hero-top,
   .pan,
   .f.side,
   .f.wide .t,
@@ -877,6 +912,131 @@ header .igl:hover {
 .b:disabled {
   opacity: 0.6;
   cursor: progress;
+}
+.store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 8px 18px;
+  border-radius: 13px;
+  background: #111113;
+  color: #fff;
+  border: 1px solid #26262a;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.store-btn:hover {
+  background: #000;
+  border-color: #000;
+}
+.store-btn .ic {
+  width: 24px;
+  height: 24px;
+}
+.store-btn span {
+  display: grid;
+  line-height: 1.15;
+  text-align: left;
+}
+.store-btn small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #c7c7cc;
+}
+.store-btn b {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.ql {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: #fff;
+  border: 1px solid #d2d2d7;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.ql:hover {
+  border-color: var(--ink);
+}
+.ql .ic {
+  width: 17px;
+  height: 17px;
+}
+.ql-wa .ic {
+  color: #16a34a;
+}
+.ql-ig .ic {
+  color: #d62976;
+}
+footer li a.f-ic {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+footer li a.f-ic .ic {
+  width: 17px;
+  height: 17px;
+}
+.phone-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid #c7c7cc;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.phone-field:focus-within {
+  outline: 2px solid var(--g);
+  outline-offset: 0;
+  border-color: var(--g);
+}
+.phone-field[data-invalid="true"] {
+  border-color: #c62828;
+}
+.phone-field[data-invalid="true"]:focus-within {
+  outline-color: #c62828;
+}
+.phone-prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px 0 14px;
+  min-height: 50px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--soft);
+  border-right: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  flex: none;
+}
+.phone-field input {
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+}
+.phone-field input:focus {
+  outline: none;
+  border: 0;
 }
 @media (max-width: 860px) {
   header .w {

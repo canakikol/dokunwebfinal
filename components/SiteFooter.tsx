@@ -7,28 +7,28 @@ const COLUMNS = [
   [
     "Site",
     [
-      ["Özellikler", "#ozellikler"],
-      ["Sektörler", "#sektorler"],
-      ["Pleksi", "#pleksi"],
-      ["Canlı Demo", LINKS.demo],
-      ["Sık Sorulan Sorular", "#sss"],
-      ["Ön Başvuru", "#basvuru"],
+      ["Özellikler", "#ozellikler", null],
+      ["Sektörler", "#sektorler", null],
+      ["Pleksi", "#pleksi", null],
+      ["Canlı Demo", LINKS.demo, null],
+      ["Sık Sorulan Sorular", "#sss", null],
+      ["Ön Başvuru", "#basvuru", null],
     ],
   ],
   [
     "Uygulama",
     [
-      ["App Store", LINKS.appStore],
-      ["Google Play", LINKS.googlePlay],
-      ["Panel girişi", LINKS.panel],
+      ["App Store", LINKS.appStore, "apple"],
+      ["Google Play", LINKS.googlePlay, "play"],
+      ["Panel girişi", LINKS.panel, "pc"],
     ],
   ],
   [
     "İletişim",
     [
-      [CONTACT.phoneDisplay, whatsappLink()],
-      [CONTACT.instagram, LINKS.instagram],
-      ["KVKK ve Gizlilik", LINKS.privacy],
+      [CONTACT.phoneDisplay, whatsappLink(), "wa"],
+      [CONTACT.instagram, LINKS.instagram, "ig"],
+      ["KVKK ve Gizlilik", LINKS.privacy, "shield"],
     ],
   ],
 ] as const;
@@ -47,9 +47,12 @@ export function SiteFooter() {
             <div key={title}>
               <h4>{title}</h4>
               <ul>
-                {items.map(([label, href]) => (
+                {items.map(([label, href, icon]) => (
                   <li key={label}>
-                    <a href={href}>{label}</a>
+                    <a href={href} className={icon ? "f-ic" : undefined}>
+                      {icon && <Icon name={icon} />}
+                      <span>{label}</span>
+                    </a>
                   </li>
                 ))}
               </ul>

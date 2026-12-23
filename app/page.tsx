@@ -48,28 +48,46 @@ export default function HomePage() {
       <main id="ust">
         <section className="hero">
           <div className="w">
-            <h1>İşletmenizi tek panelden yönetin.</h1>
-            <p className="sub">
-              Dijital menü, adisyon, randevu, rezervasyon ve sadakat kartı DOKUN&apos;da bir arada. Müşteriniz telefonunu dokundurur, siz
-              panelden takip edersiniz.
-            </p>
-            <div className="row">
-              <a className="b p" href={LINKS.demo}>
-                Canlı Demoyu İncele
-              </a>
-              <a className="b s" href="#basvuru">
-                Ön Başvuru Yap
-              </a>
+            <div className="hero-top">
+              <div>
+                <span className="eyebrow">NFC Pleksi · Adisyon · Dijital Menü · Sadakat</span>
+                <h1>İşletmenizi tek panelden yönetin.</h1>
+              </div>
+              <div className="hero-side">
+                <p className="sub">
+                  Dijital menü, adisyon, randevu, rezervasyon ve sadakat kartı DOKUN&apos;da bir arada. Müşteriniz telefonunu dokundurur,
+                  siz panelden takip edersiniz.
+                </p>
+                <div className="row">
+                  <a className="b p" href={LINKS.demo}>
+                    Canlı Demoyu İncele
+                  </a>
+                  <a className="b s" href="#basvuru">
+                    Ön Başvuru Yap
+                  </a>
+                </div>
+              </div>
             </div>
-            <div className="stores">
-              <a href={LINKS.appStore}>
-                <Icon name="ph" />
-                App Store&apos;dan indirin
-              </a>
-              <a href={LINKS.googlePlay}>
-                <Icon name="ph" />
-                Google Play&apos;den indirin
-              </a>
+            <div className="hero-meta">
+              <div className="hero-pills">
+                <span>Restoran &amp; Kafe</span>
+                <span>·</span>
+                <span>Otel</span>
+                <span>·</span>
+                <span>Berber &amp; Güzellik</span>
+                <span>·</span>
+                <span>Uygulama indirmeden NFC &amp; QR</span>
+              </div>
+              <div className="stores">
+                <a href={LINKS.appStore}>
+                  <Icon name="apple" />
+                  App Store&apos;dan indirin
+                </a>
+                <a href={LINKS.googlePlay}>
+                  <Icon name="play" />
+                  Google Play&apos;den indirin
+                </a>
+              </div>
             </div>
             <div className="stage">
               <div className="lap">
@@ -359,11 +377,33 @@ export default function HomePage() {
                   Android uygulamasında yanınızda.
                 </p>
                 <div className="row" style={{ marginTop: 26 }}>
-                  <a className="b p" href={LINKS.appStore}>
-                    App Store
+                  <a className="store-btn" href={LINKS.appStore}>
+                    <Icon name="apple" />
+                    <span>
+                      <small>App Store&apos;dan</small>
+                      <b>İndirin</b>
+                    </span>
                   </a>
-                  <a className="b s" href={LINKS.googlePlay}>
-                    Google Play
+                  <a className="store-btn" href={LINKS.googlePlay}>
+                    <Icon name="play" />
+                    <span>
+                      <small>Google Play&apos;den</small>
+                      <b>Edinin</b>
+                    </span>
+                  </a>
+                </div>
+                <div className="quick-links">
+                  <a className="ql ql-wa" href={whatsappLink("Merhaba, DOKUN hakkında bilgi almak istiyorum.")}>
+                    <Icon name="wa" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <a className="ql ql-ig" href={LINKS.instagram}>
+                    <Icon name="ig" />
+                    <span>Instagram</span>
+                  </a>
+                  <a className="ql" href={LINKS.privacy}>
+                    <Icon name="shield" />
+                    <span>KVKK ve Gizlilik</span>
                   </a>
                 </div>
               </div>
