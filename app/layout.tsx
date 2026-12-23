@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Dancing_Script, Inter } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], axes: ["opsz"], variable: "--font-inter", display: "swap" });
+const script = Dancing_Script({ weight: "700", subsets: ["latin", "latin-ext"], variable: "--font-script", display: "swap" });
 
 const title = "DOKUN | İşletmenizi tek panelden yönetin";
 const description =
@@ -23,7 +24,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // Açılış animasyonu betiği <html> sınıfını React'ten önce değiştirir.
-    <html lang="tr" className={inter.variable} suppressHydrationWarning>
+    <html lang="tr" className={`${inter.variable} ${script.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
