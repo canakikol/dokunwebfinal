@@ -1,0 +1,260 @@
+.ad {
+  min-height: 100dvh;
+  background: var(--soft);
+}
+.ad h1 {
+  font-size: clamp(28px, 3.4vw, 38px);
+}
+.ad .formerr {
+  margin: 0;
+}
+.ad-login {
+  width: min(400px, 100% - 40px);
+  margin-inline: auto;
+  padding: 14vh 0 60px;
+}
+.ad-login > img {
+  width: 120px;
+  margin-bottom: 28px;
+}
+.ad-login form,
+.ad-login .formerr {
+  margin-top: 24px;
+}
+.ad-bar {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.ad-bar .w {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+.ad-bar img {
+  width: 96px;
+}
+.ad-bar form,
+.ad-filter {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.ad-bar form {
+  display: block;
+}
+.ad-main {
+  padding: 36px 0 80px;
+}
+.ad-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px auto;
+  gap: 12px;
+  margin-top: 22px;
+}
+.ad-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 20px 0;
+  font-size: 15px;
+}
+.ad-tabs a {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 500;
+}
+.ad-tabs span {
+  color: var(--sub);
+}
+.ad-tabs a:hover {
+  border-color: var(--ink);
+}
+.ad-tabs [aria-current] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.ad-tabs [aria-current] span {
+  color: #d2d2d7;
+}
+.ad-list {
+  display: grid;
+  gap: 14px;
+}
+.ad-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 24px;
+  transition: opacity 0.2s;
+}
+.ad-card[aria-busy="true"] {
+  opacity: 0.65;
+}
+.ad-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.ad-card h2 {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.ad-top p {
+  color: var(--sub);
+  font-size: 15px;
+  margin-top: 4px;
+}
+.ad-status {
+  width: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.ad-status[data-status="Yeni"] {
+  background: #e8f6ef;
+  border-color: #a9dcc4;
+  color: #0b5f42;
+}
+.ad-status[data-status="Onaylandı"] {
+  background: var(--gd);
+  border-color: var(--gd);
+  color: #fff;
+}
+.ad-status[data-status="İptal"] {
+  color: var(--sub);
+  background: var(--soft);
+}
+.ad-status option {
+  background: #fff;
+  color: var(--ink);
+}
+.ad-card dl {
+  margin: 16px 0;
+  display: grid;
+  gap: 8px;
+  font-size: 16px;
+}
+.ad-card dl div {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+}
+.ad-card dt {
+  color: var(--sub);
+}
+.ad-card dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ad-pre {
+  white-space: pre-wrap;
+}
+.ad-note {
+  font-size: 15px;
+}
+.ad-note textarea {
+  min-height: 64px;
+}
+.ad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.ad-actions .b {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+.ad-text,
+.ad-del {
+  background: none;
+  border: 0;
+  padding: 0 10px;
+  min-height: 44px;
+  font:
+    500 15px var(--font-inter),
+    sans-serif;
+  color: var(--sub);
+  cursor: pointer;
+}
+.ad-text:hover {
+  color: var(--ink);
+}
+.ad-right {
+  margin-left: auto;
+}
+.ad-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 500;
+}
+.ad-del {
+  color: #b3261e;
+  font-weight: 600;
+}
+.ad-empty {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 56px 24px;
+  text-align: center;
+  color: var(--sub);
+}
+.ad-empty .b {
+  margin-top: 18px;
+}
+.ad-pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 26px;
+}
+.ad-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 640px) {
+  .ad-filter {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ad-filter input[type="search"] {
+    grid-column: 1/-1;
+  }
+  .ad-card {
+    padding: 18px;
+  }
+  .ad-actions .b {
+    flex: 1 1 auto;
+  }
+  .ad-top {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
