@@ -149,9 +149,11 @@ export default function HomePage() {
         <section className="plx" id="pleksi">
           <div className="w">
             <div className="head">
-              <h2>Pleksiniz işletmenize özel tasarlanır.</h2>
+              <span className="eyebrow">Akıllı Yorum Kalkanı · NFC &amp; Karekod Pleksi</span>
+              <h2>Kötü sürpriz yorumlara son. Daha fazla 5 yıldız.</h2>
               <p className="sub">
-                Kasanızda, masanızda ya da resepsiyonunuzda durur. Müşteriniz telefonunu yaklaştırır, işletmeniz ekranında açılır.
+                İşletmenize özel tasarlanan pleksi kasanızda ya da masanızda durur. Memnun müşteriniz tek dokunuşla Google&apos;da yorum
+                bırakır; aksaklık yaşayan müşteriniz ise haritaya yansıtmadan önce doğrudan size ulaşır.
               </p>
             </div>
             <div className="split">
@@ -163,6 +165,13 @@ export default function HomePage() {
               <div>
                 <ul className="list">
                   <li>
+                    <b>Tek dokunuşla Google yorumu ve anında geri bildirim</b>
+                    <span>
+                      Hesap anında telefon yaklaşır, Google yorum sayfanız açılır. Memnun müşteriniz anında değerlendirir; aksaklık yaşayan
+                      müşteriniz doğrudan size yazarak telafi şansı verir.
+                    </span>
+                  </li>
+                  <li>
                     <b>Logonuz, renginiz, adınız</b>
                     <span>Tasarımı markanıza göre hazırlarız. Ahşap ayağında da işletmenizin adı yazar.</span>
                   </li>
@@ -173,10 +182,6 @@ export default function HomePage() {
                   <li>
                     <b>Bir kez basılır, içeriği hep güncel</b>
                     <span>Menünüzü, fiyatınızı ya da kampanyanızı panelden değiştirirsiniz. Pleksiyi yeniden bastırmazsınız.</span>
-                  </li>
-                  <li>
-                    <b>Tek pleksi, birçok iş</b>
-                    <span>Google yorumu, dijital menü, Wi-Fi, randevu, sadakat kartı ve sosyal hesaplarınız aynı dokunuşta.</span>
                   </li>
                 </ul>
                 <div className="row" style={{ marginTop: 32 }}>

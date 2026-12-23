@@ -10,6 +10,7 @@ const COLUMNS = [
       ["Özellikler", "#ozellikler", null],
       ["Sektörler", "#sektorler", null],
       ["Pleksi", "#pleksi", null],
+      ["Sadakat", "#sadakat", null],
       ["Canlı Demo", LINKS.demo, null],
       ["Sık Sorulan Sorular", "#sss", null],
       ["Ön Başvuru", "#basvuru", null],

@@ -10,6 +10,7 @@ const NAV = [
   ["Özellikler", "#ozellikler"],
   ["Sektörler", "#sektorler"],
   ["Pleksi", "#pleksi"],
+  ["Sadakat", "#sadakat"],
   ["Canlı Demo", LINKS.demo],
   ["İletişim", "#iletisim"],
 ] as const;
