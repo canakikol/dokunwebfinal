@@ -13,7 +13,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 84px;
 }
 body {
   margin: 0;
@@ -141,43 +141,85 @@ section {
 
 header {
   position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(255, 255, 255, 0.78);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--line);
+  top: 14px;
+  z-index: 30;
+  padding: 0 16px;
+  background: transparent;
+  pointer-events: none;
 }
 header .w {
+  pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 32px;
-  height: 68px;
+  gap: 10px;
+  width: fit-content;
+  max-width: min(1120px, 100%);
+  height: 62px;
+  padding: 8px 9px 8px 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  box-shadow:
+    0 10px 30px rgba(17, 24, 22, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.06);
 }
 header .logo {
-  width: 104px;
+  width: 92px;
+  margin-right: 12px;
 }
 nav {
   display: flex;
-  gap: 28px;
-  margin-inline: auto;
-  font-size: 15px;
-  font-weight: 500;
+  align-items: center;
+  gap: 4px;
+  margin-inline: 4px 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1d1d1f;
 }
-nav a:hover,
-.in:hover {
-  color: var(--gd);
+nav a {
+  padding: 9px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
-header .b {
-  min-height: 42px;
-  padding: 0 18px;
-  font-size: 15px;
-  border-radius: 12px;
+nav a:hover {
+  background: #ececf0;
+  color: #000;
 }
 .in {
-  font-size: 15px;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--gd);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
   white-space: nowrap;
+  transition: background 0.15s;
+}
+.in:hover {
+  background: #0b5f42;
+  color: #fff;
+}
+header .b {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 14.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: #111113;
+  color: #fff;
+  white-space: nowrap;
+}
+header .b:hover {
+  background: #000;
 }
 
 .eyebrow {
@@ -873,12 +915,22 @@ footer li a:hover {
 header .igl {
   display: grid;
   place-items: center;
-  width: 40px;
+  width: 44px;
   height: 44px;
-  color: var(--ink);
+  border-radius: 999px;
+  background: #ececf0;
+  color: #111113;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+header .igl .ic {
+  width: 19px;
+  height: 19px;
 }
 header .igl:hover {
-  color: var(--gd);
+  background: #dfe0e6;
+  color: #000;
 }
 .drawer {
   display: none;
@@ -1040,6 +1092,9 @@ footer li a.f-ic .ic {
 }
 @media (max-width: 860px) {
   header .w {
+    width: 100%;
+    height: 52px;
+    padding: 6px 8px 6px 16px;
     gap: 8px;
   }
   header .igl {
@@ -1051,13 +1106,19 @@ footer li a.f-ic .ic {
   .burger {
     display: grid;
     place-items: center;
-    margin-right: -10px;
+    margin-right: 0;
   }
   .drawer.open {
+    pointer-events: auto;
     display: block;
-    border-top: 1px solid var(--line);
-    background: #fff;
-    max-height: calc(100dvh - 69px);
+    margin: 10px auto 0;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    box-shadow: 0 12px 32px rgba(17, 24, 22, 0.12);
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    max-height: calc(100dvh - 82px);
     overflow: auto;
   }
   .drawer a {
