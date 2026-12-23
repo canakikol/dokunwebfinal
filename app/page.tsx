@@ -12,9 +12,10 @@ import aekle from "@/assets/img/aekle.webp";
 import aharita from "@/assets/img/aharita.webp";
 import aodeme from "@/assets/img/aodeme.webp";
 import appt from "@/assets/img/appt.webp";
-import cust from "@/assets/img/cust.webp";
 import goat from "@/assets/img/goat.webp";
 import kitchen from "@/assets/img/kitchen.webp";
+import loyaltyCard from "@/assets/img/loyalty-card.webp";
+import loyaltyPanel from "@/assets/img/loyalty-panel.webp";
 import menu from "@/assets/img/menu.webp";
 import n from "@/assets/img/n.png";
 import pGoat from "@/assets/img/p-goat.webp";
@@ -342,16 +343,59 @@ export default function HomePage() {
               </div>
             </div>
 
+            <div className="f side" id="sadakat">
+              <div className="t">
+                <span className="eyebrow">Dijital Damga &amp; Apple Wallet</span>
+                <h3>Kayıp karton kartlar bitti. Müdaviminiz cebinde taşır.</h3>
+                <p>
+                  Müşteriniz kasa ya da masadaki pleksiye dokunur; işletmenize özel dijital damga kartı saniyeler içinde açılır ve tek
+                  dokunuşla Apple Wallet&apos;a eklenir. 8 kahveye 1 hediye, 5 bakıma 1 ücretsiz işlem ya da size özel ikram — kuralı siz
+                  belirlersiniz.
+                </p>
+                <ul className="list">
+                  <li>
+                    <b>Apple Wallet &amp; DOKUN Cüzdan</b>
+                    <span>Uygulama indirme zorunluluğu yok. Müşteriniz kartını Apple Cüzdan&apos;a ekler, kaybolmaz, unutulmaz.</span>
+                  </li>
+                  <li>
+                    <b>Sıfır zafiyet: süreli QR ve günlük limit</b>
+                    <span>Damga yalnızca kasada veya masada süreli karekodla işlenir. &quot;Günde en fazla 1 damga&quot; kuralıyla kötüye kullanım engellenir.</span>
+                  </li>
+                  <li>
+                    <b>Happy Hours ve anlık kampanyalar</b>
+                    <span>Saatlik indirim ve özel ikili fırsatları saniyeler içinde yayına alın, dijital menüde öne çıkarın.</span>
+                  </li>
+                  <li>
+                    <b>Otomatik geri kazanım ve WhatsApp duyuru</b>
+                    <span>Ödüle yaklaşanları anlık izleyin. 30 gündür uğramayan müşterinize &quot;Sizi özledik&quot; mesajı otomatik gitsin.</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="loyalty-stage">
+                <div className="ph loyalty-phone">
+                  <Image
+                    src={loyaltyCard}
+                    alt="DOKUN orijinal dijital damga kartı ve Apple Cüzdan'a ekleme ekranı: Vela Bistro & Cafe 8 kahveye 1 hediye"
+                    sizes="(max-width: 860px) 80vw, 330px"
+                  />
+                </div>
+              </div>
+            </div>
+
             <div className="f wide">
               <div className="t">
-                <h3>Sadakat kartı, kampanya ve müşteri yönetimi</h3>
+                <h3>Sadakat paneli ve canlı müdavim takibi</h3>
                 <p>
-                  Karton kart yerine telefonda duran damga kartı. Kim kaç kez geldi, kimin ödülü yaklaştı görür, kampanyanızı duyurursunuz.
-                  30 gündür uğramayan müşterinize &quot;Sizi özledik&quot; mesajı otomatik gider.
+                  Aktif üye sayısını, işlenen toplam damgayı, ödüle çok yaklaşan müşterileri ve kazanılan ikramları tek ekranda izleyin.
+                  Hedef damga sayısını, hediye ödülünü ve günlük güvenlik limitini dilediğiniz an değiştirin.
                 </p>
               </div>
-              <div className="lap">
-                <Image src={cust} alt="Müşteri listesi ve damga sayıları" sizes="(max-width: 860px) 100vw, 1160px" />
+              <div className="lap loyalty-panel">
+                <Image
+                  src={loyaltyPanel}
+                  alt="DOKUN Sadakat Programı ve Dijital Damga Kartı yönetim paneli: Vela Müdavim Kartı, hedef 8 damga, günlük limit ve canlı metrikler"
+                  sizes="(max-width: 860px) 100vw, 1160px"
+                />
               </div>
             </div>
 
