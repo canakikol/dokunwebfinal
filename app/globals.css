@@ -923,16 +923,56 @@ footer li a:hover {
     grid-template-columns: minmax(0, 1fr);
   }
   .stage .ph {
-    width: 29%;
+    width: 28%;
+    right: 4px;
+    bottom: 8px;
   }
   .stage {
-    padding-bottom: 76px;
+    padding-bottom: 44px;
   }
   .combo {
-    padding-bottom: 64px;
+    padding-bottom: 28px;
   }
   .combo .ph {
     width: 28%;
+    right: 4px;
+  }
+  .duo {
+    gap: 12px;
+    align-items: center;
+  }
+  .duo .ph,
+  .duo.cut .ph {
+    width: calc(50% - 6px);
+    max-width: 240px;
+  }
+  .duo .ph + .ph {
+    margin-top: 0;
+  }
+  .duo.cut {
+    margin-bottom: 0;
+    align-self: auto;
+  }
+  .rev2 {
+    padding: 0 0 24px 0;
+  }
+  .rev2 .ph {
+    width: 36%;
+    left: 10px;
+    bottom: 0;
+  }
+  .pan .shot {
+    padding: 28px 16px;
+  }
+  .pan .shot .ph {
+    width: min(260px, 76%);
+  }
+  .loyalty-phone {
+    width: min(290px, 80vw);
+    border-radius: 34px;
+  }
+  .loyalty-panel {
+    border-radius: 14px;
   }
   .split,
   .how ol {
@@ -958,6 +998,14 @@ footer li a:hover {
 @media (max-width: 520px) {
   .hero .row .b {
     width: 100%;
+  }
+  .store-btn {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+  .quick-links .ql {
+    flex: 1 1 auto;
+    justify-content: center;
   }
   .wa span {
     display: none;
@@ -1177,17 +1225,28 @@ footer li a.f-ic .ic {
   box-shadow: 0 18px 40px rgba(17, 24, 22, 0.08);
 }
 @media (max-width: 860px) {
+  header {
+    top: max(8px, env(safe-area-inset-top));
+    padding: 0 12px;
+  }
   header .w {
     width: 100%;
-    height: 52px;
-    padding: 6px 8px 6px 16px;
-    gap: 8px;
+    height: 50px;
+    padding: 5px 6px 5px 14px;
+    gap: 6px;
+  }
+  header .logo {
+    width: 76px;
+    margin-right: 4px;
   }
   header .igl {
     display: none;
   }
   header .b {
     margin-left: auto;
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
   }
   .burger {
     display: grid;

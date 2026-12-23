@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
+  images: { unoptimized: true },
   // Depo kökünde ayrı bir package-lock.json var; kök olarak bu klasör kullanılmalı.
   turbopack: { root: __dirname },
   async headers() {
