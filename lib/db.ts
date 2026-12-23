@@ -32,15 +32,42 @@ const SCHEMA = `
   -- Supabase'de tabloların herkese açık API'den okunmasını engeller. Tablo sahibi etkilenmez.
   ALTER TABLE site_applications ENABLE ROW LEVEL SECURITY;
   ALTER TABLE site_rate_events ENABLE ROW LEVEL SECURITY;
+  CREATE TABLE IF NOT EXISTS business_applications (
+    id TEXT PRIMARY KEY,
+    business_name TEXT NOT NULL,
+    contact_name TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    city TEXT,
+    sector TEXT,
+    maps_input TEXT,
+    status TEXT DEFAULT 'PENDING',
+    notes TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+  );
+  CREATE INDEX IF NOT EXISTS idx_biz_apps_created ON business_applications (created_at DESC);
 `;
+
+const SECTOR_MAP: Record<string, string> = {
+  Restoran: "RESTAURANT",
+  Kafe: "CAFE",
+  "Berber / Kuaför": "BARBER",
+  Otel: "HOTEL",
+  "Bar / Lounge": "RESTAURANT",
+  "Güzellik Merkezi": "BEAUTY",
+  "Pastane / Fırın": "CAFE",
+  Diğer: "CAFE",
+};
 
 const globalForDb = globalThis as unknown as { sitePool?: Pool; siteReady?: Promise<void> };
 
 function pool() {
   if (!globalForDb.sitePool) {
     if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL tanımlı değil.");
+    const connectionString = process.env.DATABASE_URL;
+    const isSupabase = connectionString.includes("supabase.co") || connectionString.includes("supabase.com");
     const created = new Pool({
-      connectionString: process.env.DATABASE_URL,
+      connectionString,
+      ssl: isSupabase ? { rejectUnauthorized: false } : undefined,
       max: 3,
       connectionTimeoutMillis: 10_000,
       idleTimeoutMillis: 10_000,
@@ -69,7 +96,7 @@ async function transaction(work: (client: PoolClient) => Promise<void>) {
 function ready() {
   globalForDb.siteReady ??= (async () => {
     const { rows } = await pool().query(
-      "SELECT to_regclass('site_applications') IS NOT NULL AND to_regclass('site_rate_events') IS NOT NULL AS ok",
+      "SELECT to_regclass('site_applications') IS NOT NULL AND to_regclass('site_rate_events') IS NOT NULL AND to_regclass('business_applications') IS NOT NULL AS ok",
     );
     if (rows[0].ok) return;
     await transaction(async (client) => {
@@ -89,13 +116,29 @@ async function query(text: string, values: unknown[] = []) {
 }
 
 export async function createApplication(input: ApplicationInput) {
-  await query("INSERT INTO site_applications (full_name, phone, category, address, note) VALUES ($1, $2, $3, $4, $5)", [
-    input.fullName,
-    input.phone,
-    input.category,
-    input.address,
-    input.note,
-  ]);
+  await ready();
+  const appId = "app_" + Math.random().toString(36).substring(2, 11) + Date.now().toString(36);
+  const phone = `0${input.phone.slice(-10)}`;
+  const sector = SECTOR_MAP[input.category] ?? "CAFE";
+  const notes = [
+    "Kaynak: dokuntr.net",
+    `Kategori: ${input.category}`,
+    input.note ? `Not: ${input.note}` : "",
+  ]
+    .filter(Boolean)
+    .join(" | ");
+
+  await transaction(async (client) => {
+    await client.query(
+      "INSERT INTO site_applications (full_name, phone, category, address, note) VALUES ($1, $2, $3, $4, $5)",
+      [input.fullName, input.phone, input.category, input.address, input.note],
+    );
+    await client.query(
+      `INSERT INTO business_applications (id, business_name, contact_name, phone, city, sector, maps_input, status, notes)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, 'PENDING', $8)`,
+      [appId, input.fullName, input.fullName, phone, input.address, sector, "", notes],
+    );
+  });
 }
 
 export const PAGE_SIZE = 25;
