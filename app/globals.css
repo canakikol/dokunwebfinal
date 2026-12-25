@@ -906,118 +906,6 @@ footer li a:hover {
     margin-left: 0;
   }
 }
-@media (max-width: 860px) {
-  nav,
-  .in {
-    display: none;
-  }
-  header .b {
-    margin-left: auto;
-  }
-  .hero-top,
-  .pan,
-  .f.side,
-  .f.wide .t,
-  .price .w,
-  .apply {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .stage .ph {
-    width: 28%;
-    right: 4px;
-    bottom: 8px;
-  }
-  .stage {
-    padding-bottom: 44px;
-  }
-  .combo {
-    padding-bottom: 28px;
-  }
-  .combo .ph {
-    width: 28%;
-    right: 4px;
-  }
-  .duo {
-    gap: 12px;
-    align-items: center;
-  }
-  .duo .ph,
-  .duo.cut .ph {
-    width: calc(50% - 6px);
-    max-width: 240px;
-  }
-  .duo .ph + .ph {
-    margin-top: 0;
-  }
-  .duo.cut {
-    margin-bottom: 0;
-    align-self: auto;
-  }
-  .rev2 {
-    padding: 0 0 24px 0;
-  }
-  .rev2 .ph {
-    width: 36%;
-    left: 10px;
-    bottom: 0;
-  }
-  .pan .shot {
-    padding: 28px 16px;
-  }
-  .pan .shot .ph {
-    width: min(260px, 76%);
-  }
-  .loyalty-phone {
-    width: min(290px, 80vw);
-    border-radius: 34px;
-  }
-  .loyalty-panel {
-    border-radius: 14px;
-  }
-  .split,
-  .how ol {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .gal ul {
-    grid-template-columns: 1fr 1fr;
-    gap: 20px 14px;
-  }
-  .f.rev .duo {
-    order: 2;
-  }
-  footer .w {
-    grid-template-columns: 1fr 1fr;
-  }
-  footer .w > div:first-child {
-    grid-column: 1/-1;
-  }
-  .two {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 520px) {
-  .hero .row .b {
-    width: 100%;
-  }
-  .store-btn {
-    flex: 1 1 140px;
-    justify-content: center;
-  }
-  .quick-links .ql {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-  .wa span {
-    display: none;
-  }
-  .wa {
-    padding: 0 15px;
-  }
-  .tabs button {
-    font-size: 16px;
-    margin-right: 14px;
-  }
-}
 
 .burger {
   display: none;
@@ -1224,54 +1112,477 @@ footer li a.f-ic .ic {
   border: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 18px 40px rgba(17, 24, 22, 0.08);
 }
+/* ── Mobil Tam Responsive Tasarım (<= 860px, Masaüstüne Dokunmaz) ── */
 @media (max-width: 860px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .w {
+    width: calc(100% - 48px);
+  }
+  section {
+    padding: 72px 0;
+  }
+  .head {
+    margin-bottom: 36px;
+  }
+  .head .sub {
+    margin-top: 14px;
+  }
+  h1 {
+    font-size: 36px;
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+  }
+  h2 {
+    font-size: 30px;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  h3 {
+    font-size: 23px;
+    line-height: 1.2;
+  }
+  .sub {
+    font-size: 16px;
+    line-height: 1.58;
+  }
+  .b {
+    min-height: 50px;
+    padding: 0 22px;
+    font-size: 15.5px;
+    border-radius: 14px;
+  }
+
+  /* Mobil Tam Genişlik Ferah Cam Header */
   header {
-    top: max(8px, env(safe-area-inset-top));
-    padding: 0 12px;
+    top: 0;
+    padding: env(safe-area-inset-top) 0 0;
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    pointer-events: auto;
   }
   header .w {
-    width: 100%;
-    height: 50px;
-    padding: 5px 6px 5px 14px;
-    gap: 6px;
+    width: calc(100% - 32px);
+    max-width: none;
+    height: 58px;
+    padding: 0;
+    gap: 10px;
+    border-radius: 0;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 0;
+    box-shadow: none;
   }
   header .logo {
-    width: 76px;
-    margin-right: 4px;
+    width: 84px;
+    margin-right: 0;
   }
+  nav,
+  .in,
   header .igl {
     display: none;
   }
   header .b {
     margin-left: auto;
     min-height: 36px;
-    padding: 0 14px;
+    padding: 0 15px;
     font-size: 13px;
+    border-radius: 999px;
   }
   .burger {
     display: grid;
     place-items: center;
-    margin-right: 0;
+    width: 42px;
+    height: 42px;
+    margin-right: -6px;
+    padding: 8px;
+    border-radius: 10px;
   }
   .drawer.open {
     pointer-events: auto;
     display: block;
-    margin: 10px auto 0;
-    border-radius: 20px;
-    border: 1px solid rgba(0, 0, 0, 0.09);
-    box-shadow: 0 12px 32px rgba(17, 24, 22, 0.12);
-    background: rgba(255, 255, 255, 0.96);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
-    max-height: calc(100dvh - 82px);
+    margin: 0;
+    border-radius: 0;
+    border: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 16px 32px rgba(17, 24, 22, 0.12);
+    background: #fff;
+    max-height: calc(100dvh - 59px);
     overflow: auto;
   }
   .drawer a {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 15px 20px;
+    min-height: 54px;
+    padding: 14px 24px;
     border-bottom: 1px solid var(--line);
+    font-size: 16px;
     font-weight: 500;
+  }
+  .drawer a:last-child {
+    border-bottom: 0;
+  }
+
+  /* Ferah Mobil Hero */
+  .hero {
+    padding: 36px 0 0;
+    background: linear-gradient(#fff 78%, var(--soft) 78%);
+  }
+  .hero-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding-bottom: 28px;
+  }
+  .hero-top h1 {
+    font-size: 36px;
+    line-height: 1.07;
+  }
+  .hero-side .sub {
+    font-size: 16px;
+    margin-bottom: 22px;
+  }
+  .hero-side .row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .hero-side .row .b {
+    width: 100%;
+  }
+  .hero-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 20px 0 32px;
+  }
+  .hero-pills {
+    gap: 8px;
+  }
+  .hero-pills span {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .hero-pills span:nth-child(even) {
+    display: none;
+  }
+  .stores {
+    width: 100%;
+    gap: 10px 22px;
+    font-size: 14px;
+  }
+  .stage {
+    padding-bottom: 40px;
+  }
+  .stage .lap img {
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .stage .ph {
+    width: 28%;
+    right: 6px;
+    bottom: 10px;
+    filter: drop-shadow(0 14px 24px rgba(17, 24, 22, 0.2));
+  }
+
+  /* Ferah Nasıl Çalışır Kartları */
+  .how ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .how li {
+    border-top: 0;
+    background: var(--soft);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 22px;
+    padding: 24px;
+  }
+  .how i {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .how h3 {
+    font-size: 20px;
+    margin-top: 14px;
+  }
+  .how p {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+
+  /* Ferah Yatay Kaydırmalı Sektör Sekmeleri */
+  .tabs {
+    background: transparent;
+    padding: 2px 24px;
+    margin: 0 -24px 28px;
+    border-bottom: 0;
+    gap: 8px;
+  }
+  .tabs button {
+    flex: none;
+    margin: 0;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--sub);
+    white-space: nowrap;
+  }
+  .tabs [aria-selected="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .pan {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .pan .shot {
+    padding: 32px 20px;
+    border-radius: 26px;
+  }
+  .pan .shot .ph {
+    width: min(260px, 76%);
+  }
+  .pan .b {
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  /* Pleksi & Yatay Kaydırmalı Müşteri Galerisi */
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .split > img {
+    border-radius: 22px;
+    width: 100%;
+  }
+  .split .list li {
+    padding: 16px 0;
+  }
+  .split .row {
+    margin-top: 24px !important;
+  }
+  .split .row .b {
+    flex: 1 1 100%;
+  }
+  .gal {
+    margin-top: 64px;
+  }
+  .gal ul {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: 26px -24px 0;
+    padding: 0 24px 10px;
+  }
+  .gal ul::-webkit-scrollbar {
+    display: none;
+  }
+  .gal ul li {
+    flex: 0 0 74vw;
+    max-width: 280px;
+    scroll-snap-align: start;
+  }
+  .gal ul li img {
+    border-radius: 20px;
+    width: 100%;
+    aspect-ratio: 4/4.5;
+    object-fit: cover;
+  }
+  .tbl {
+    margin-top: 64px;
+  }
+  .tbl .b {
+    width: 100%;
+  }
+
+  /* Ferah Özellikler & Yatay Kaydırmalı Büyük Telefon Vitrini */
+  .f {
+    padding: 52px 0;
+    gap: 32px;
+  }
+  .f.side,
+  .f.wide .t {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .f.rev .duo {
+    order: 2;
+  }
+  .list {
+    margin-top: 22px;
+  }
+  .list li {
+    padding: 16px 0;
+  }
+  .list span {
+    font-size: 15px;
+    margin-top: 3px;
+    display: block;
+  }
+
+  /* Ferah Görseller (Sıkışmayan Büyük Ölçek) */
+  .rev2 {
+    display: grid;
+    gap: 24px;
+    padding: 0;
+  }
+  .rev2 > img {
+    border-radius: 22px;
+    width: 100%;
+  }
+  .rev2 .ph {
+    position: static;
+    width: min(260px, 74%);
+    margin-inline: auto;
+  }
+  .duo,
+  .duo.cut {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: 0 -24px;
+    padding: 8px 24px 20px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    align-self: auto;
+  }
+  .duo::-webkit-scrollbar,
+  .duo.cut::-webkit-scrollbar {
+    display: none;
+  }
+  .duo .ph,
+  .duo.cut .ph {
+    flex: 0 0 70vw;
+    width: 70vw;
+    max-width: 268px;
+    scroll-snap-align: center;
+    filter: drop-shadow(0 14px 24px rgba(17, 24, 22, 0.14));
+  }
+  .duo .ph + .ph {
+    margin-top: 0;
+  }
+  .combo {
+    display: grid;
+    gap: 24px;
+    padding-bottom: 0;
+  }
+  .combo .ph {
+    position: static;
+    width: min(260px, 74%);
+    margin-inline: auto;
+  }
+  .appmark {
+    width: 84px;
+    margin-bottom: 20px;
+  }
+  .store-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    min-height: 54px;
+    padding: 10px 18px;
+  }
+  .quick-links {
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .quick-links .ql {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 44px;
+    font-size: 14px;
+    padding: 0 14px;
+  }
+  .loyalty-phone {
+    width: min(286px, 78vw);
+    border-radius: 36px;
+  }
+  .loyalty-panel {
+    border-radius: 16px;
+  }
+
+  /* Fiyat, SSS, Form & Footer */
+  .price .w,
+  .apply {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .price p {
+    font-size: 16px;
+    margin: 16px 0 26px;
+  }
+  .price .row .b {
+    width: 100%;
+  }
+  .faq summary {
+    font-size: 16.5px;
+    padding: 18px 0;
+  }
+  .faq p {
+    padding: 0 12px 18px 0;
+    font-size: 15.5px;
+  }
+  .con {
+    margin-top: 24px;
+  }
+  .con a {
+    padding: 16px 0;
+  }
+  form {
+    padding: 26px 20px;
+    border-radius: 22px;
+    gap: 18px;
+  }
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  footer {
+    padding: 48px 0 100px;
+  }
+  footer .w {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+  }
+  footer .w > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .wa {
+    right: 18px;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    width: 54px;
+    height: 54px;
+    min-height: 54px;
+    padding: 0;
+    border-radius: 999px;
+  }
+  .wa span {
+    display: none;
   }
 }
