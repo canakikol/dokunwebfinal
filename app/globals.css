@@ -777,22 +777,63 @@ footer li a:hover {
   inset: 0;
   z-index: 50;
   background: #fff;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  overflow: hidden;
+  user-select: none;
   pointer-events: none;
-  animation: out 0.38s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
+  animation: out 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.7s forwards;
 }
 .seen #load {
   display: none;
 }
+.splash-pines {
+  position: absolute;
+  inset: 0 0 auto 0;
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: pineIn 0.6s ease-out forwards;
+}
+.splash-pine {
+  position: absolute;
+  top: 0;
+  width: clamp(124px, 24vw, 235px);
+  height: auto;
+  opacity: 0.9;
+}
+.splash-pine-l {
+  left: 0;
+}
+.splash-pine-r {
+  right: 0;
+  transform: scaleX(-1);
+}
+.splash-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.splash-flake {
+  position: absolute;
+  top: 0;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.75);
+  opacity: var(--op);
+  animation: snowFall var(--dur) linear var(--delay) infinite;
+}
 .splash-lockup {
   position: relative;
-  width: min(240px, 64vw);
-  animation: splashExit 0.38s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: splashExit 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.7s forwards;
 }
 .splash-logo {
   position: relative;
-  width: 100%;
+  width: clamp(224px, 56vw, 300px);
   aspect-ratio: 1021 / 326;
 }
 .splash-logo img {
@@ -805,49 +846,187 @@ footer li a:hover {
 #load .a {
   opacity: 0;
   transform-origin: 81% 58%;
-  animation: wave 0.45s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+  animation: wave 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-#load .a:nth-child(2) {
-  animation-delay: 0.12s;
+#load .a:nth-of-type(2) {
+  animation-delay: 0.14s;
 }
-#load .a:nth-child(3) {
-  animation-delay: 0.27s;
+#load .a:nth-of-type(3) {
+  animation-delay: 0.29s;
 }
-#load .a:nth-child(4) {
-  animation-delay: 0.42s;
+#load .a:nth-of-type(4) {
+  animation-delay: 0.44s;
 }
-.splash-slogan-anchor {
+.splash-hat {
   position: absolute;
-  top: calc(100% + 4px);
-  left: 37.5%;
-  width: 244px;
+  top: -10%;
+  left: 8.5%;
+  width: 21%;
+  height: auto;
+  z-index: 2;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.06));
+  opacity: 0;
+  animation: hatIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+.splash-snowcap {
+  position: absolute;
+  top: 16.5%;
+  left: 37%;
+  width: 7%;
+  height: auto;
+  z-index: 2;
+  opacity: 0;
+  animation: capIn 0.45s ease-out 0.35s forwards;
+}
+.splash-spark-flake-l {
+  position: absolute;
+  top: 8%;
+  left: -9%;
+  width: 20px;
+  height: 20px;
+  color: #94a3b8;
+  opacity: 0;
+  animation: sparkFlakeL 0.6s ease-out 0.4s forwards;
+}
+.splash-spark-star {
+  position: absolute;
+  top: -10%;
+  right: 4%;
+  width: 20px;
+  height: 20px;
+  color: #b45309;
+  opacity: 0;
+  animation: sparkStar 0.5s ease-out 0.52s forwards;
+}
+.splash-spark-flake-r {
+  position: absolute;
+  bottom: 10%;
+  right: -8%;
+  width: 16px;
+  height: 16px;
+  color: #94a3b8;
+  opacity: 0;
+  animation: sparkFlakeR 0.6s ease-out 0.65s forwards;
+}
+.splash-slogan-wrap {
+  margin-top: 8px;
+  overflow: hidden;
 }
 .splash-slogan {
   display: block;
   white-space: nowrap;
   font-family: var(--font-script), cursive;
   font-weight: 700;
-  font-size: clamp(17px, 5vw, 20.5px);
-  line-height: 27px;
-  letter-spacing: 0.25px;
+  font-size: clamp(20.5px, 5vw, 27px);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
   color: #090d0b;
   opacity: 0;
   clip-path: inset(0 100% 0 0);
-  animation: sloganWrite 1.25s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.28s forwards;
+  animation: sloganWrite 1.05s cubic-bezier(0.37, 0, 0.63, 1) 0.3s forwards;
 }
-@media (max-width: 480px) {
-  .splash-slogan-anchor {
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: calc(100vw - 32px);
-    text-align: center;
+.splash-year {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: #166534;
+  opacity: 0;
+  animation: yearIn 0.45s ease-out 0.9s forwards;
+}
+.splash-year-line {
+  width: 28px;
+  height: 1px;
+  background: rgba(180, 83, 9, 0.4);
+}
+@keyframes pineIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, var(--start-y), 0);
+    opacity: var(--op);
+  }
+  70% {
+    opacity: var(--op);
+  }
+  100% {
+    transform: translate3d(var(--drift), 108vh, 0);
+    opacity: 0;
+  }
+}
+@keyframes hatIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) rotate(-26deg) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-14deg) scale(1);
+  }
+}
+@keyframes capIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+@keyframes sparkFlakeL {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-30deg);
+  }
+  to {
+    opacity: 0.75;
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes sparkStar {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-15deg);
+  }
+  to {
+    opacity: 0.95;
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes sparkFlakeR {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(20deg);
+  }
+  to {
+    opacity: 0.65;
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes yearIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 @keyframes wave {
   from {
     opacity: 0;
-    transform: scale(0.7);
+    transform: scale(0.72);
   }
   to {
     opacity: 1;
@@ -869,7 +1048,7 @@ footer li a:hover {
 }
 @keyframes splashExit {
   to {
-    transform: scale(1.06);
+    transform: scale(1.04);
   }
 }
 @keyframes out {
@@ -882,9 +1061,18 @@ footer li a:hover {
   html {
     scroll-behavior: auto;
   }
-  #load .a {
+  #load .a,
+  .splash-pines,
+  .splash-hat,
+  .splash-snowcap,
+  .splash-spark-star,
+  .splash-year {
     animation: none;
     opacity: 1;
+  }
+  .splash-flake {
+    animation: none;
+    display: none;
   }
   .splash-slogan {
     animation: none;
